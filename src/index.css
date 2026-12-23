@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --surface: #e5e5e5;
+  --text: #171717;
+  --secondary: #606060;
+  --muted: #626262;
+  --accent: #2058cc;
+  --primary: #d1d1d1;
+  --preview: #dedede;
+  --line: #c9c9c9;
+  --shadow-raised: 7px 7px 15px #bcbcbc, -7px -7px 15px #fff;
+  --shadow-inset: inset 5px 5px 10px #c1c1c1, inset -5px -5px 10px #fff;
+  font-family: 'Inter', Arial, sans-serif;
+  color: var(--text);
+  background-color: var(--surface);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --surface: #212327;
+  --text: #f4f5f7;
+  --secondary: #c1c6cf;
+  --muted: #b0b7c3;
+  --accent: #87baff;
+  --primary: #343942;
+  --preview: #1d1f23;
+  --line: #41454d;
+  --shadow-raised: 7px 7px 15px #141519, -7px -7px 15px #303338;
+  --shadow-inset: inset 5px 5px 10px #111316, inset -5px -5px 10px #303338;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; }
+button:disabled { cursor: not-allowed; opacity: 0.65; }
+a:focus-visible, button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 5px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+}
