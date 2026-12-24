@@ -1,0 +1,23 @@
+.rv-contact { scroll-margin-top: 30px; }
+.rv-email, .rv-email a, .rv-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.rv-email { gap: 16px; margin-top: 22px; }
+.rv-email a { gap: 10px; font-weight: 600; font-size: clamp(16px, 2vw, 21px); }
+.rv-email svg, .rv-links strong, .rv-email a:hover { color: var(--accent); }
+.rv-email button { padding: 0; width: 44px; height: 44px; }
+.rv-feedback { min-height: 36px; padding-top: 6px; color: var(--secondary); font-size: 14px; }
+.rv-links { gap: 22px; }
+.rv-links strong { font-size: 18px; line-height: 1; }
+.rv-links a:hover strong { color: #1265bd; }
+.rv-links a:nth-child(2):hover strong { color: var(--text); }
+.rv-links a:last-child:hover strong { color: #107548; }
+[data-theme="dark"] .rv-links a:first-child:hover strong { color: #72bdff; }
+[data-theme="dark"] .rv-links a:last-child:hover strong { color: #63e89f; }
+@media (max-width: 560px) {
+  .rv-links { display: grid; gap: 18px; }
+  .rv-links a { justify-content: flex-start; }
+  .rv-links a > svg { margin-left: auto; }
+}

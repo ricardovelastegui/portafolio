@@ -1,6 +1,7 @@
 import { useLayoutEffect, useState, useRef } from 'react'
 import { ArrowDown, ArrowUpRight, Download, Image, BarChart3, Sun, Moon, X, Maximize2, Minimize2 } from 'lucide-react'
 import './App.css'
+import Contacto from './Contacto'
 
 const projects = [
   {
@@ -14,7 +15,14 @@ const projects = [
     title: 'Green Metric Universities around the World',
     image: './projects/greenmetric.png',
     embedUrl: 'https://app.powerbi.com/view?r=eyJrIjoiNWU0ZjBiNmEtZmE3OC00ODViLTgyOTYtN2EwOGQ3MmM1YzIyIiwidCI6ImI3YWY4Y2FmLTgzZDgtNDY0NC04NWFlLTMxN2M1NDUyMjNjMSIsImMiOjR9',
+
   },
+  {
+    id: 3,
+    title: 'Análisis estratégico de cartera bancaria (algunos datos censurados por confidencialidad)',
+    image: './projects/dashbanck.jpeg',
+    embedUrl: 'https://app.powerbi.com/view?r=eyJrIjoiNGUyZWExZWYtODA4OC00ZTI0LWE0YWItNzc0M2E5ZThiYWZlIiwidCI6ImI3YWY4Y2FmLTgzZDgtNDY0NC04NWFlLTMxN2M1NDUyMjNjMSIsImMiOjR9',
+  }
 ]
 
 const themeKey = 'rv-portfolio-theme'
@@ -169,7 +177,7 @@ function App() {
         <section id="proyectos" className="projects">
           <div className="section-heading">
             <h2>Proyectos destacados</h2>
-            <span>01 — 02</span>
+            <span>01 — {String(projects.length).padStart(2, '0')}</span>
           </div>
           <div className="project-grid">
             {projects.map(project => (
@@ -198,14 +206,27 @@ function App() {
             ))}
           </div>
         </section>
+
         <section id="sobre-mi" className="about">
-          <h2>Sobre mí</h2>
-          <p>Ingeniero en Mecatrónica enfocado en análisis de datos, Business Intelligence e Inteligencia Artificial.</p>
-        </section>
-        <section id="contacto" className="contact">
-          <h2>Contacto</h2>
-          <p>Información de contacto próximamente.</p>
-        </section>
+  <h2>Sobre mí</h2>
+
+  <p>
+    Analista de datos enfocado en transformar información compleja
+    en soluciones prácticas. Me interesa explorar el potencial de
+    los datos en distintos sectores, identificar patrones y crear
+    visualizaciones que faciliten la toma de decisiones y la
+    optimización de procesos.
+  </p>
+
+  <p>
+    Como presidente del Club de Inteligencia Artificial Politécnico
+    (CIAP) de la ESPOL, lideré equipos multidisciplinarios y coordiné
+    proyectos e iniciativas tecnológicas, fortaleciendo mis habilidades
+    de liderazgo, comunicación y gestión de equipos.
+  </p>
+</section>
+
+      <Contacto />
       </main>
       {active && <ReportViewer project={active} key={active.id} onDismiss={() => setActive(current => current === active ? null : current)} />}
       <footer>© {new Date().getFullYear()} Ricardo Velastegui</footer>
